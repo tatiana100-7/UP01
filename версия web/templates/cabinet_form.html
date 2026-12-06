@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}{% block content %}
+<div class="page-head"><div><p class="eyebrow">КАТАЛОГ / КАБИНЕТЫ</p><h1>{{ title }}</h1><p>Укажите номер кабинета и ответственного сотрудника.</p></div><a class="button secondary" href="{{ url_for('cabinets') }}">← Назад</a></div>
+<form class="panel form-grid" method="post">
+<label>Номер кабинета *<input name="cabinet_number" required maxlength="20" value="{{ item.cabinet_number if item else '' }}" placeholder="Например, 204"></label>
+<label>Ответственный сотрудник<select name="responsible_employee_id"><option value="">Не указан</option>{% for e in employees %}<option value="{{ e.employee_id }}" {% if item and item.responsible_employee_id==e.employee_id %}selected{% endif %}>{{ e.full_name }}</option>{% endfor %}</select></label>
+<div class="form-actions"><button class="button" type="submit">Сохранить</button><a class="button secondary" href="{{ url_for('cabinets') }}">Отмена</a></div>
+</form>{% endblock %}

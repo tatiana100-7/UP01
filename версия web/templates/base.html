@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Учёт техники{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% if request.endpoint == 'index' %}home-page{% endif %}">
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="24" rx="3"/><path d="M18 39h12M24 33v6M13 15h22v12H13z"/></svg></span>
+    <span>Учёт техники<small>учебное заведение · вариант 24</small></span>
+  </a>
+  <nav>
+    <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Главная</a>
+    <div class="nav-dropdown">
+      <a href="{{ url_for('catalog') }}" class="{% if request.endpoint in ['catalog','equipment','cabinets','repairs'] %}active{% endif %}">Каталог</a>
+      <div class="dropdown-menu">
+        <a href="{{ url_for('equipment') }}">Техника</a>
+        <a href="{{ url_for('cabinets') }}">Кабинеты</a>
+        <a href="{{ url_for('repairs') }}">Ремонт</a>
+      </div>
+    </div>
+    <a href="{{ url_for('reports') }}" class="{% if request.endpoint in ['reports','download_report'] %}active{% endif %}">Отчёт</a>
+    <a href="{{ url_for('import_excel') }}" class="{% if request.endpoint == 'import_excel' %}active{% endif %}">Импорт</a>
+  </nav>
+  {% if request.endpoint != 'index' %}<a class="logout-link home-return-link" href="{{ url_for('index') }}" title="Вернуться на главную"><span class="user-icon">←</span> Выход на главную</a>{% endif %}
+</header>
+<main class="container">
+  {% with messages=get_flashed_messages(with_categories=true) %}
+    {% for category,message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Система учёта компьютерной техники · учебное заведение</footer>
+</body>
+</html>

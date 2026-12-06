@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Каталог{% endblock %}{% block content %}
+<section class="home-overview catalog-overview">
+  <div class="overview-heading"><div><p class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</p><h2>Всё под контролем</h2></div></div>
+  <div class="stats">
+    <article class="stat"><span>Единиц техники</span><strong>{{ stats.equipment_count }}</strong><small>в базе данных</small></article>
+    <article class="stat"><span>Кабинетов</span><strong>{{ stats.cabinet_count }}</strong><small>в системе</small></article>
+    <article class="stat"><span>Записей о ремонте</span><strong>{{ stats.repair_count }}</strong><small>всего</small></article>
+    <article class="stat"><span>Завершённых ремонтов</span><strong>{{ stats.completed_repairs or 0 }}</strong><small>по статусу</small></article>
+  </div>
+</section>
+<div class="page-head"><div><p class="eyebrow">РАЗДЕЛЫ СИСТЕМЫ</p><h1>Каталог</h1><p>Выберите нужный раздел для просмотра и управления данными.</p></div></div>
+<div class="catalog-grid">
+  <a class="catalog-card" href="{{ url_for('equipment') }}"><span class="catalog-symbol">▣</span><h2>Техника</h2><p>Компьютеры, мониторы и другое оборудование учебного заведения.</p><span class="card-arrow">Открыть раздел ⟶</span></a>
+  <a class="catalog-card" href="{{ url_for('cabinets') }}"><span class="catalog-symbol">⌂</span><h2>Кабинеты</h2><p>Список помещений, ответственные сотрудники и количество техники.</p><span class="card-arrow">Открыть раздел ⟶</span></a>
+  <a class="catalog-card" href="{{ url_for('repairs') }}"><span class="catalog-symbol">⚙</span><h2>Ремонт</h2><p>История неисправностей, статусы и стоимость ремонтных работ.</p><span class="card-arrow">Открыть раздел ⟶</span></a>
+</div>{% endblock %}

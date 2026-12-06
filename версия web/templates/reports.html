@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Отчёты{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">ДОКУМЕНТЫ</p>
+    <h1>Формирование отчётов</h1>
+    <p>Можно скачать полный комплект документов или отдельную запись из каталога.</p>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Полный комплект</h2>
+      <p>Все записи из базы данных в одном ZIP-архиве.</p>
+    </div>
+    <a class="button" href="{{ url_for('download_all_reports') }}">Скачать всё сразу</a>
+  </div>
+</section>
+
+<div class="report-grid">
+  <article class="report-card">
+    <div class="report-icon">DOC</div>
+    <h2>Акт приёмки техники</h2>
+    <p>Документ Word с данными оборудования и местами для подписей комиссии.</p>
+    <a class="button secondary" href="{{ url_for('download_report',kind='docx') }}">Скачать DOCX</a>
+  </article>
+  <article class="report-card">
+    <div class="report-icon">XLS</div>
+    <h2>Инвентаризационная ведомость</h2>
+    <p>Инвентаризационная ведомость Excel в светло-зелёном оформлении по предоставленному образцу.</p>
+    <a class="button secondary" href="{{ url_for('download_report',kind='xlsx') }}">Скачать XLSX</a>
+  </article>
+  <article class="report-card">
+    <div class="report-icon">PDF</div>
+    <h2>Дефектная ведомость</h2>
+    <p>Дефектная ведомость PDF с таблицей неисправностей, заключением комиссии и строками для подписей.</p>
+    <a class="button secondary" href="{{ url_for('download_report',kind='pdf') }}">Скачать PDF</a>
+  </article>
+</div>
+{% endblock %}

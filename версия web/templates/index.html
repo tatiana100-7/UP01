@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Главная — Учёт техники{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <p class="hero-kicker">СИСТЕМА УЧЁТА · ВАРИАНТ 24</p>
+    <h1>Учёт компьютерной техники<br>учебного заведения</h1>
+    <a class="hero-link" href="{{ url_for('equipment') }}">Открыть список техники <span>⟶</span></a>
+  </div>
+  <div class="hero-bottom"><span>Надёжный учёт оборудования</span></div>
+</section>
+
+{% endblock %}
